@@ -78,7 +78,7 @@ jobs:
       - name: Testar comunicacao com backend
         run: |
           STATUS=$(curl -sS -o /tmp/contact.json -w '%{http_code}' http://127.0.0.1:8080/api/contact)
-          test "$STATUS" = "405"
+          test "$STATUS" = "200"
           cat /tmp/contact.json
 
       - name: Consultar estado dos contentores
