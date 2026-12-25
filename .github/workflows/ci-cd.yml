@@ -77,6 +77,24 @@ jobs:
           severity: 'UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL'
           scanners: 'vuln'
 
+      - name: Validar seguranca do frontend
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: 'siga-frontend:local'
+          format: 'table'
+          exit-code: '1'
+          severity: 'HIGH,CRITICAL'
+          scanners: 'vuln'
+
+      - name: Validar seguranca do backend
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: 'siga-backend:local'
+          format: 'table'
+          exit-code: '1'
+          severity: 'HIGH,CRITICAL'
+          scanners: 'vuln'
+
       - name: Iniciar contentores
         run: docker compose up -d --wait --wait-timeout 90
 
