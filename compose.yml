@@ -1,0 +1,28 @@
+services:
+  frontend:
+    image: siga-frontend:local
+    build:
+      context: ./siga
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  backend:
+    image: siga-backend:local
+    build:
+      context: ./siga
+      dockerfile: Dockerfile.backend
+    environment:
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+    expose:
+      - "3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped

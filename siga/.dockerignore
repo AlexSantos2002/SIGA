@@ -1,0 +1,10 @@
+node_modules
+dist
+.angular
+.git
+.github
+.vercel
+coverage
+.env
+.env.*
+*.log
