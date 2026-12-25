@@ -1,0 +1,44 @@
+
+name: SIGA CI/CD
+
+on:
+  push:
+  pull_request:
+    branches:
+      - main1
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: Continuous Integration
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: siga
+
+    steps:
+      - name: Checkout do repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: siga/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Analisar qualidade do codigo
+        run: npx eslint .
+
+      - name: Executar testes unitarios
+        run: npm test -- --watch=false
+
+      - name: Compilar aplicacao
+        run: npm run build
